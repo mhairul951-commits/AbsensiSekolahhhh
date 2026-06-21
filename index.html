@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Absensi Siswa</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-image: url('poto_sma.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin:0;
+}
+
+.container{
+    width: 50%;
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin:5px 0;
+    box-sizing:border-box;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+}
+
+button{
+    background:linear-gradient(
+        135deg,
+        #0d6efd,
+        #4facfe
+    );
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    font-weight:bold;
+    padding:12px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    animation:fadeIn 1.5s ease;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+#halamanSiswa,
+#halamanGuru{
+    display:none;
+}
+
+h1,h2,h3 { margin:0;}
+
+center{
+    margin-top: 20px;
+}
+
+h1{
+    color:white;
+    font-size:48px;
+    font-weight:bold;
+    text-shadow:0 4px 15px rgba(0,0,0,0.8);
+    margin-bottom:5px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+h1::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+    animation:kilat 3s infinite;
+}
+
+@keyframes kilat{
+    0%{
+        left:-100%;
+    }
+
+    100%{
+        left:150%;
+    }
+}
+
+h2{
+    color: #f8fafc;
+    font-size: 28px;
+    font-weight: 600;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    margin-bottom: 5px;
+}
+
+h3{
+    display:block;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:400;
+    background:rgba(41,25,25,0.15);
+    backdrop-filter:blur(10px);
+    padding:8px 20px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.3);
+    margin-top:10px;
+}
+
+.header-sekolah{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 40px;
+}
+
+.logo{
+    width:170px;
+    height:170px;
+    object-fit:contain;
+    filter:drop-shadow(0 5px 15px rgb(2, 1, 3));
+}
+
+.judul{
+    text-align:center;
+}
+
+.reset-btn{
+    background:#dc3545;
+}
+
+.reset-btn:hover{
+    background:#b02a37;
+}
+
+.header-sekolah{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin-top:25px;
+    margin-bottom:20px;
+}
+
+.reset-btn{
+    background:#dc3545;
+}
+
+.reset-btn:hover{
+    background:#bb2d3b;
+}
+
+/* ANIMASI MASUK */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ANIMASI LOGO */
+@keyframes logoZoom{
+    from{
+        transform:scale(0.8);
+    }
+    to{
+        transform:scale(1); v
+    }
+}
+
+/* ANIMASI JUDUL */
+@keyframes slideKanan{
+    from{
+        opacity:0;
+        transform:translateX(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.container{
+    animation:fadeIn 1s ease;
+}
+
+.logo{
+    animation:logoZoom 1s ease;
+}
+
+.judul{
+    animation:slideKanan 1.2s ease;
+}
+
+button{
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+h1,h2,h3{
+    text-align:center;
+}
+
+.card-title{
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+.row div{
+    flex:1;
+}
+
+label{
+    color:white;
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(0,123,255,0.5);
+}
+
+th,td{
+    border:2px solid #e4dede;
+    padding:3px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-sekolah">
+
+    <img src="LOGO_123.png" class="logo">
+
+    <div class="judul">
+        <h1>SMA NEGERI 1 KUSAN HILIR</h1>
+        <h2>PRESENSI SISWA MIPA DAN IPS</h2>
+        <h3>Jl. Kusuma Negara Desa Kampung Baru</h3>
+    </div>
+
+</div>
+<!-- LOGIN -->
+<div class="container" id="halamanLogin">
+    <h2>LOGIN</h2>
+
+    <select id="role">
+        <option value="siswa">Login Siswa</option>
+        <option value="guru">Login Guru</option>
+    </select>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <hr>
+
+    <div style="display:none;">
+    Username guru: guru<br>
+    Password: 123
+    </div>
+
+    <br><br>
+
+    <div style="display:none;">
+    Username : siswa<br>
+    Password : 123
+    </div>
+
+    <p style="
+text-align:center;
+color:white;
+font-size:14px;
+font-style:italic;
+font-weight:300;
+letter-spacing:4px;
+text-transform:uppercase;
+margin-bottom:20px;
+">
+Developed | by M. Hairul Jesri
+</p>
+
+</div>
+
+<!-- HALAMAN SISWA -->
+<div class="container" id="halamanSiswa">
+    <div class="card-title">
+        🎓 Form Presensi Siswa
+    </div>
+
+    <select id="kelas" onchange="tampilkanSiswa(); ubahMapel();">
+        <option value="">Pilih Kelas</option>
+        <option>MIPA X</option>
+        <option>MIPA XI</option>
+        <option>MIPA XII</option>
+        <option>IPS X</option>
+        <option>IPS XI</option>
+        <option>IPS XII</option>
+    </select>
+
+    <select id="nama">
+        <option value="">Pilih Nama Siswa</option>
+    </select>
+    
+    <div class="row">
+        <div>
+            <label>📅 Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <div>
+            <label>⏰ Waktu</label>
+            <input type="time" id="waktu">
+        </div>
+    </div>
+
+    <select id="mapel">
+        <option value="">Pilih Mata Pelajaran</option>
+    </select>
+
+    <input type="number" id="pertemuan" placeholder="Pertemuan Ke-" min="1">
+
+    <select id="status">
+        <option>Hadir</option>
+        <option>Izin</option>
+        <option>Sakit</option>
+        <option>Alpha</option>
+    </select>
+
+    <div id="pesan" style="
+        background:#fff3cd;
+        color:#856404;
+        padding:10px;
+        border-radius:10px;
+        text-align:center;
+        font-weight:bold;
+        margin:10px 0;">
+    </div>
+
+    <button onclick="simpanAbsensi()">
+        Simpan Absensi
+    </button>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+</div>
+
+<!-- HALAMAN GURU -->
+<div class="container" id="halamanGuru">
+    <h2>DATA PRESENSI SISWA</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Tanggal</th>
+                <th>Mata Pelajaran</th>
+                <th>Pertemuan</th>
+                <th>Waktu</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="dataAbsensi"></tbody>
+    </table>
+
+    <br>
+
+<br><br>
+    <button onclick="downloadData()">
+        Download Data Absensi
+    </button>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+    <button class="reset-btn" onclick="resetAbsensi()">
+        Reset Semua Absensi
+    </button>
+</div>
+
+
+<script>
+
+let dataAbsensi = JSON.parse(localStorage.getItem("absensi")) || [];
+
+const dataSiswa = {
+
+    "MIPA X": [
+        "====================",
+        "M. Hairul Jesri",
+        "Muldiabdullah",
+        "yaya",
+        "hikamah",
+        "sakka",
+        "ayudiah",
+        "Saripudin",
+        "Lisa Mahdalena",
+        "cinta Agustina",
+        "rahmat Agustiannur",
+        "Ariffurahman",
+        "Citra",
+        "Dzulkifli",
+        "Dewi"
+    ],
+
+    "MIPA XI": [
+        "====================",
+        "Eko Sulistyo",
+        "Fajar Rahman",
+        "Gina Amalia",
+        "Annisa Tri Noveanna",
+        "Dimas Nugroho",
+        "Elsya Alyani",
+        "Jumiati Norhasanah",
+        "Lisdawati",
+        "Muhammad Ali Zainal",
+        "Muhammad Daffa Alfin Nabil",
+        "Nayla Muna",
+        "Nor Latifah Azizah",
+        "Qori Ifthikaar Shadiq Fauza",
+        "Ratu Aqilah Lim Su Been",
+        "Hani"
+    ],
+
+    "MIPA XII": [
+        "====================",
+        "Indra Wijaya",
+        "Joko Prihatin",
+        "Kartika",
+        "Mustika",
+        "Muhammad Akbar",
+        "Salsabila Putri",
+        "Aldi Saputra",
+        "Nisa Rahmah",
+        "Fahri Ramadhan",
+        "Ayu Lestari",
+        "M. Iqbal",
+        "Wulan Sari",
+        "Rangga Pratama",
+        "Zahra Aulia",
+        "Yusuf Hidayat",
+        "Tiara Maharani",
+        "Ilham Maulana",
+        "Fitri Handayani",
+        "Dwi Kurniawan"
+    ],
+
+    "IPS X": [
+        "====================",
+        "Azzam Fauzi",
+        "Salma Nurfadilah",
+        "Kevin Pratama",
+        "Nurfitriani",
+        "Alfin Maulana",
+        "Siska Wulandari",
+        "Rian Saputra",
+        "Khairunnisa",
+        "Fikri Hidayat",
+        "Aulia Rahma",
+        "Daffa Ramadhan",
+        "Putri Ayuningtyas",
+        "Rizal Firmansyah",
+        "Desi Kartika",
+        "Wahyu Nugroho",
+        "Lina Komariah",
+        "Maya Dianti",
+        "Nanda Aulia"
+    ],
+
+    "IPS XI": [
+        "====================",
+        "Hafiz Rahman",
+        "Melati Sari",
+        "Yoga Prasetyo",
+        "Annisa Zahra",
+        "Gilang Ramadhan",
+        "Rika Anggraini",
+        "Bayu Saputra",
+        "Dewi Lestari",
+        "Ferdiansyah",
+        "Nadia Putri",
+        "Rendy Kurniawan",
+        "Elsa Maharani",
+        "M. Fikri",
+        "Indah Permata",
+        "Tegar Wijaya",
+        "Putra Srigar",
+        "Rina Maryam",
+        "Salsa Dianty"
+    ],
+
+    "IPS XII": [
+        "====================",
+        "Rafi Hidayat",
+        "Putri Amelia",
+        "Galang Prakoso",
+        "Syifa Nabila",
+        "Aditiya Nugraha",
+        "Nuraini",
+        "Bima Arya",
+        "Rina Marlina",
+        "Dimas Saputra",
+        "Laila Safitri",
+        "Vino Pratama",
+        "Citra Dewi",
+        "Rio Alamsyah",
+        "Anisa Putri",
+        "Fariz Maulana",
+        "Tono Wijaya",
+        "Wahyu Saputro",
+        "Yuni Komariah"
+    ]
+};
+
+function tampilkanSiswa(){
+
+    let kelas = document.getElementById("kelas").value;
+    let nama = document.getElementById("nama");
+
+    nama.innerHTML =
+    '<option value="">Pilih Nama Siswa</option>';
+
+    if(dataSiswa[kelas]){
+
+        dataSiswa[kelas].forEach(function(siswa){
+
+            nama.innerHTML += `
+                <option value="${siswa}">
+                    ${siswa}
+                </option>
+            `;
+
+        });
+    }
+}
+
+function login(){
+
+    let role = document.getElementById("role").value;
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(role=="siswa" && username=="siswa" && password=="123"){
+        document.getElementById("halamanLogin").style.display="none";
+        document.getElementById("halamanSiswa").style.display="block";
+    }
+
+    else if(role=="guru" && username=="guru" && password=="123"){
+        document.getElementById("halamanLogin").style.display="none";
+        document.getElementById("halamanGuru").style.display="block";
+
+        tampilkanData();
+    }
+
+    else{
+        alert("Username atau Password Salah!");
+    }
+}
+
+function simpanAbsensi(){
+
+    let nama = document.getElementById("nama").value;
+    let tanggal = document.getElementById("tanggal").value;
+    let mapel = document.getElementById("mapel").value;
+    let pertemuan = document.getElementById("pertemuan").value;
+    let waktu = document.getElementById("waktu").value;
+    let status = document.getElementById("status").value;
+    let kelas = document.getElementById("kelas").value;
+
+    if(nama=="" || tanggal=="" || mapel=="" || pertemuan=="" || waktu==""){
+        alert("Lengkapi data terlebih dahulu!");
+        return;
+    }
+
+    let sudahAbsen = dataAbsensi.some(item =>
+    item.nama === nama &&
+    item.kelas === kelas &&
+    item.mapel === mapel &&
+    item.pertemuan === pertemuan
+);
+
+if(sudahAbsen){
+
+    document.getElementById("pesan").innerHTML =
+    "⚠ Anda sudah mengisi absensi pada pertemuan ini!";
+
+    return;
+}
+
+    dataAbsensi.push({
+    nama:nama,
+    kelas:kelas,
+    tanggal:tanggal,
+    mapel:mapel,
+    pertemuan:pertemuan,
+    waktu:waktu,
+    status:status
+    });
+
+    localStorage.setItem(
+        "absensi",
+        JSON.stringify(dataAbsensi)
+    );
+
+    document.getElementById("pesan").innerHTML =
+"✅ Absensi berhasil disimpan";
+
+    document.getElementById("nama").value="";
+    document.getElementById("tanggal").value="";
+    document.getElementById("waktu").value="";
+    document.getElementById("pertemuan").value="";
+    document.getElementById("mapel").value="";
+}
+
+function tampilkanData(){
+
+    let tbody = document.getElementById("dataAbsensi");
+
+    tbody.innerHTML="";
+
+    dataAbsensi.forEach((item,index)=>{
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${item.nama}</td>
+            <td>${item.kelas}</td>
+            <td>${item.tanggal}</td>
+            <td>${item.mapel}</td>
+            <td>${item.pertemuan}</td>
+            <td>${item.waktu}</td>
+            <td>${item.status}</td>
+        </tr>
+        `;
+    });
+}
+
+function resetAbsensi(){
+
+    if(confirm("Yakin ingin menghapus semua data absensi?")){
+
+        localStorage.removeItem("absensi");
+
+        dataAbsensi = [];
+
+        tampilkanData();
+
+        alert("Semua data absensi berhasil dihapus");
+    }
+}
+
+function logout(){
+    location.reload();
+}
+
+function logout(){
+    location.reload();
+}
+
+function downloadData(){
+
+    let isi = "Nama\tKelas\tTanggal\tMapel\tPertemuan\tWaktu\tStatus\n";
+
+    dataAbsensi.forEach(item => {
+        isi += `${item.nama}\t${item.kelas}\t${item.tanggal}\t${item.mapel}\t${item.pertemuan}\t${item.waktu}\t${item.status}\n`;
+    });
+
+    let blob = new Blob([isi], {
+        type: "application/vnd.ms-excel"
+    });
+
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Data_Absensi.xls";
+    a.click();
+}
+
+function ubahMapel(){
+
+    let kelas = document.getElementById("kelas").value;
+    let mapel = document.getElementById("mapel");
+
+    mapel.innerHTML = '<option value="">Pilih Mata Pelajaran</option>';
+
+    // MIPA
+    if(kelas.includes("MIPA")){
+
+        let daftarMapel = [
+            "Matematika",
+            "Fisika",
+            "Kimia",
+            "Biologi"
+        ];
+
+        daftarMapel.forEach(function(item){
+            mapel.innerHTML += `<option>${item}</option>`;
+        });
+    }
+
+    // IPS
+    else if(kelas.includes("IPS")){
+
+        let daftarMapel = [
+            "Ekonomi",
+            "Geografi",
+            "Sosiologi",
+            "Sejarah"
+        ];
+
+        daftarMapel.forEach(function(item){
+            mapel.innerHTML += `<option>${item}</option>`;
+        });
+    }
+
+}
+
+</script>
+
+</body>
+</html>
